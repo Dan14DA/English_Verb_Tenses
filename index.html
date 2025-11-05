@@ -682,103 +682,140 @@
             'Quality & Condition': ['clean', 'dirty', 'fresh', 'stale', 'broken', 'fixed', 'perfect', 'damaged', 'soft', 'hard', 'smooth', 'rough', 'sharp', 'blunt', 'strong', 'weak']
         };
 
-        const whQuestions = {
-            'What': {
-                meaning: 'Qué - pregunta por cosas, objetos, acciones',
-                examples: [
-                    'What is your name?',
-                    'What do you do?',
-                    'What are you doing?',
-                    'What time is it?',
-                    'What did you say?'
-                ]
-            },
-            'Who': {
-                meaning: 'Quién - pregunta por personas',
-                examples: [
-                    'Who is that person?',
-                    'Who called you?',
-                    'Who are you talking to?',
-                    'Who lives here?',
-                    'Who did you meet?'
-                ]
-            },
-            'Where': {
-                meaning: 'Dónde - pregunta por lugares',
-                examples: [
-                    'Where do you live?',
-                    'Where is the bathroom?',
-                    'Where are you going?',
-                    'Where did you go?',
-                    'Where have you been?'
-                ]
-            },
-            'When': {
-                meaning: 'Cuándo - pregunta por tiempo',
-                examples: [
-                    'When is your birthday?',
-                    'When did you arrive?',
-                    'When are you leaving?',
-                    'When does the movie start?',
-                    'When will you finish?'
-                ]
-            },
-            'Why': {
-                meaning: 'Por qué - pregunta por razones',
-                examples: [
-                    'Why are you late?',
-                    'Why did you do that?',
-                    'Why is she crying?',
-                    'Why don\'t you come?',
-                    'Why haven\'t you called?'
-                ]
-            },
-            'How': {
-                meaning: 'Cómo - pregunta por manera, estado, método',
-                examples: [
-                    'How are you?',
-                    'How do you do this?',
-                    'How did you get here?',
-                    'How long have you lived here?',
-                    'How often do you exercise?'
-                ]
-            },
-            'How much': {
-                meaning: 'Cuánto (incontable) - pregunta por cantidad',
-                examples: [
-                    'How much does it cost?',
-                    'How much money do you have?',
-                    'How much time do you need?',
-                    'How much water do you drink?'
-                ]
-            },
-            'How many': {
-                meaning: 'Cuántos (contable) - pregunta por número',
-                examples: [
-                    'How many books do you have?',
-                    'How many people are there?',
-                    'How many times have you been here?',
-                    'How many children do they have?'
-                ]
-            },
-            'Which': {
-                meaning: 'Cuál - pregunta por opciones específicas',
-                examples: [
-                    'Which color do you prefer?',
-                    'Which one is yours?',
-                    'Which bus goes downtown?',
-                    'Which movie did you watch?'
-                ]
-            },
-            'Whose': {
-                meaning: 'De quién - pregunta por posesión',
-                examples: [
-                    'Whose book is this?',
-                    'Whose car is that?',
-                    'Whose idea was it?',
-                    'Whose phone is ringing?'
-                ]
-            }
+        const whQuestionsByTense = {
+            'verb-to-be-present': [
+                { wh: 'What', meaning: 'Qué', q: 'What is your name?', a: 'My name is Maria' },
+                { wh: 'What', meaning: 'Qué', q: 'What is this?', a: 'It is a book' },
+                { wh: 'Who', meaning: 'Quién', q: 'Who is that person?', a: 'That is my teacher' },
+                { wh: 'Who', meaning: 'Quién', q: 'Who are you?', a: 'I am a student' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where is the bathroom?', a: 'It is over there' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where are you from?', a: 'I am from Chile' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why are you late?', a: 'Because the bus is late' },
+                { wh: 'How', meaning: 'Cómo', q: 'How are you?', a: 'I am fine, thanks' },
+                { wh: 'How old', meaning: 'Cuántos años', q: 'How old are you?', a: 'I am 25 years old' }
+            ],
+            'verb-to-be-past': [
+                { wh: 'What', meaning: 'Qué', q: 'What was that?', a: 'It was a cat' },
+                { wh: 'Who', meaning: 'Quién', q: 'Who was at the party?', a: 'My friends were there' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where were you yesterday?', a: 'I was at home' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where was the meeting?', a: 'It was in room 5' },
+                { wh: 'When', meaning: 'Cuándo', q: 'When was your birthday?', a: 'It was last week' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why were you absent?', a: 'I was sick' },
+                { wh: 'How', meaning: 'Cómo', q: 'How was the movie?', a: 'It was great' }
+            ],
+            'present-simple': [
+                { wh: 'What', meaning: 'Qué', q: 'What do you do?', a: 'I work as a teacher' },
+                { wh: 'What', meaning: 'Qué', q: 'What does she study?', a: 'She studies medicine' },
+                { wh: 'Who', meaning: 'Quién', q: 'Who lives here?', a: 'My family lives here' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where do you live?', a: 'I live in Santiago' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where does he work?', a: 'He works downtown' },
+                { wh: 'When', meaning: 'Cuándo', q: 'When do you wake up?', a: 'I wake up at 7am' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why do you study English?', a: 'Because I need it for work' },
+                { wh: 'How', meaning: 'Cómo', q: 'How do you go to work?', a: 'I go by bus' },
+                { wh: 'How often', meaning: 'Con qué frecuencia', q: 'How often do you exercise?', a: 'I exercise three times a week' }
+            ],
+            'present-continuous': [
+                { wh: 'What', meaning: 'Qué', q: 'What are you doing?', a: 'I am studying English' },
+                { wh: 'What', meaning: 'Qué', q: 'What is she reading?', a: 'She is reading a novel' },
+                { wh: 'Who', meaning: 'Quién', q: 'Who are you talking to?', a: 'I am talking to my friend' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where are you going?', a: 'I am going to the store' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why are you leaving?', a: 'Because I am late' },
+                { wh: 'How', meaning: 'Cómo', q: 'How are you feeling?', a: 'I am feeling better' }
+            ],
+            'present-perfect': [
+                { wh: 'What', meaning: 'Qué', q: 'What have you done today?', a: 'I have finished my homework' },
+                { wh: 'Who', meaning: 'Quién', q: 'Who has been here?', a: 'John has been here' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where have you been?', a: 'I have been to London' },
+                { wh: 'When', meaning: 'Cuándo', q: 'When have you seen her?', a: 'I have seen her this morning' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why have you called me?', a: 'Because I have news for you' },
+                { wh: 'How long', meaning: 'Cuánto tiempo', q: 'How long have you lived here?', a: 'I have lived here for 5 years' }
+            ],
+            'present-perfect-continuous': [
+                { wh: 'What', meaning: 'Qué', q: 'What have you been doing?', a: 'I have been working on a project' },
+                { wh: 'How long', meaning: 'Cuánto tiempo', q: 'How long have you been waiting?', a: 'I have been waiting for 30 minutes' },
+                { wh: 'How long', meaning: 'Cuánto tiempo', q: 'How long has she been studying?', a: 'She has been studying for 2 hours' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why have you been crying?', a: 'Because I have been watching a sad movie' }
+            ],
+            'past-simple': [
+                { wh: 'What', meaning: 'Qué', q: 'What did you do yesterday?', a: 'I went to the cinema' },
+                { wh: 'What', meaning: 'Qué', q: 'What did she say?', a: 'She said goodbye' },
+                { wh: 'Who', meaning: 'Quién', q: 'Who called you?', a: 'My mom called me' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where did you go?', a: 'I went to the park' },
+                { wh: 'When', meaning: 'Cuándo', q: 'When did you arrive?', a: 'I arrived at 8pm' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why did you leave?', a: 'Because I was tired' },
+                { wh: 'How', meaning: 'Cómo', q: 'How did you get here?', a: 'I came by car' }
+            ],
+            'past-continuous': [
+                { wh: 'What', meaning: 'Qué', q: 'What were you doing at 9pm?', a: 'I was watching TV' },
+                { wh: 'Who', meaning: 'Quién', q: 'Who was calling you?', a: 'My friend was calling me' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where were you going?', a: 'I was going home' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why were you running?', a: 'Because I was late' },
+                { wh: 'How', meaning: 'Cómo', q: 'How were you feeling?', a: 'I was feeling nervous' }
+            ],
+            'past-perfect': [
+                { wh: 'What', meaning: 'Qué', q: 'What had you done before she arrived?', a: 'I had cleaned the house' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where had you been?', a: 'I had been to the store' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why had you left?', a: 'Because I had finished my work' },
+                { wh: 'How long', meaning: 'Cuánto tiempo', q: 'How long had you known her?', a: 'I had known her for 5 years' }
+            ],
+            'past-perfect-continuous': [
+                { wh: 'What', meaning: 'Qué', q: 'What had you been doing?', a: 'I had been studying' },
+                { wh: 'How long', meaning: 'Cuánto tiempo', q: 'How long had you been waiting?', a: 'I had been waiting for an hour' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why had you been crying?', a: 'Because I had been watching a sad movie' }
+            ],
+            'future-will': [
+                { wh: 'What', meaning: 'Qué', q: 'What will you do tomorrow?', a: 'I will visit my grandparents' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where will you go?', a: 'I will go to the beach' },
+                { wh: 'When', meaning: 'Cuándo', q: 'When will you arrive?', a: 'I will arrive at 5pm' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why will you leave early?', a: 'Because I will catch a train' },
+                { wh: 'How', meaning: 'Cómo', q: 'How will you get there?', a: 'I will take a taxi' }
+            ],
+            'future-going-to': [
+                { wh: 'What', meaning: 'Qué', q: 'What are you going to do?', a: 'I am going to study abroad' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where are you going to travel?', a: 'I am going to travel to Europe' },
+                { wh: 'When', meaning: 'Cuándo', q: 'When are you going to start?', a: 'I am going to start next month' },
+                { wh: 'Why', meaning: 'Por qué', q: 'Why are you going to quit?', a: 'Because I am going to change careers' }
+            ],
+            'future-perfect': [
+                { wh: 'What', meaning: 'Qué', q: 'What will you have done by 6pm?', a: 'I will have finished my work' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where will you have gone?', a: 'I will have gone to the meeting' },
+                { wh: 'How long', meaning: 'Cuánto tiempo', q: 'How long will you have worked here?', a: 'I will have worked here for 10 years' }
+            ],
+            'future-perfect-continuous': [
+                { wh: 'How long', meaning: 'Cuánto tiempo', q: 'How long will you have been working?', a: 'I will have been working for 8 hours' },
+                { wh: 'How long', meaning: 'Cuánto tiempo', q: 'How long will she have been studying?', a: 'She will have been studying for 4 hours' }
+            ],
+            'modal-can': [
+                { wh: 'What', meaning: 'Qué', q: 'What can you do?', a: 'I can speak three languages' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where can I find a bank?', a: 'You can find one downtown' },
+                { wh: 'How', meaning: 'Cómo', q: 'How can I help you?', a: 'You can help me with this' }
+            ],
+            'modal-could': [
+                { wh: 'What', meaning: 'Qué', q: 'What could you do when you were young?', a: 'I could run very fast' },
+                { wh: 'How', meaning: 'Cómo', q: 'How could I get there?', a: 'You could take the bus' }
+            ],
+            'modal-should': [
+                { wh: 'What', meaning: 'Qué', q: 'What should I do?', a: 'You should study more' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where should I go?', a: 'You should go to the doctor' },
+                { wh: 'When', meaning: 'Cuándo', q: 'When should I call you?', a: 'You should call me tomorrow' }
+            ],
+            'modal-must': [
+                { wh: 'What', meaning: 'Qué', q: 'What must I do?', a: 'You must finish your homework' },
+                { wh: 'When', meaning: 'Cuándo', q: 'When must I arrive?', a: 'You must arrive at 9am' }
+            ],
+            'modal-may': [
+                { wh: 'What', meaning: 'Qué', q: 'What may I do for you?', a: 'You may help me with this' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where may I sit?', a: 'You may sit here' }
+            ],
+            'modal-might': [
+                { wh: 'What', meaning: 'Qué', q: 'What might happen?', a: 'It might rain tomorrow' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where might she be?', a: 'She might be at home' }
+            ],
+            'modal-would': [
+                { wh: 'What', meaning: 'Qué', q: 'What would you like?', a: 'I would like some coffee' },
+                { wh: 'Where', meaning: 'Dónde', q: 'Where would you go?', a: 'I would go to Paris' },
+                { wh: 'How', meaning: 'Cómo', q: 'How would you do it?', a: 'I would do it carefully' }
+            ]
         };
 
         const tensesData = {
@@ -1204,22 +1241,29 @@
         function showWhQuestions(tenseId) {
             currentWhTense = tenseId;
             const tense = tensesData[tenseId];
+            const questions = whQuestionsByTense[tenseId] || [];
             
-            let content = `<h2 style="color: #667eea; margin-bottom: 20px;">WH Questions with ${tense.title}</h2>`;
-            content += `<p style="margin-bottom: 30px; color: #6b7280;"><strong>Use:</strong> ${tense.use}</p>`;
+            let content = `
+                <h2 style="color: #667eea; margin-bottom: 20px;">❓ WH Questions with ${tense.title}</h2>
+                <p style="margin-bottom: 30px; color: #6b7280;"><strong>Use:</strong> ${tense.use}</p>
+            `;
             
-            Object.keys(whQuestions).forEach(wh => {
-                const whData = whQuestions[wh];
-                content += `
-                    <div class="wh-question-item">
-                        <div class="wh-word">${wh}</div>
-                        <div class="wh-meaning">${whData.meaning}</div>
-                        <div style="margin-top: 10px;">
-                            ${whData.examples.map(ex => `<div class="wh-example">• ${ex}</div>`).join('')}
+            if (questions.length === 0) {
+                content += '<p>No WH questions available for this tense yet.</p>';
+            } else {
+                questions.forEach(item => {
+                    content += `
+                        <div class="wh-question-item">
+                            <div class="wh-word">${item.wh}</div>
+                            <div class="wh-meaning">${item.meaning}</div>
+                            <div style="margin-top: 10px;">
+                                <div style="color: #2563eb; font-weight: bold; margin-bottom: 5px;">Q: ${item.q}</div>
+                                <div style="color: #059669; font-weight: bold;">A: ${item.a}</div>
+                            </div>
                         </div>
-                    </div>
-                `;
-            });
+                    `;
+                });
+            }
             
             document.getElementById('whQuestionsContent').innerHTML = content;
             showPage('whQuestionsPage');
