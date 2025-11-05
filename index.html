@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiempos Verbales en Inglés</title>
+    <title>English Verb Tenses</title>
     <style>
         * {
             margin: 0;
@@ -43,6 +43,44 @@
             text-align: center;
             color: #667eea;
             margin-bottom: 20px;
+        }
+
+        .resources-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .resources-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .resource-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .resource-btn {
+            padding: 15px 25px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .resource-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
 
         .category-section {
@@ -115,6 +153,27 @@
         .tense-header {
             color: white;
             padding: 20px;
+            position: relative;
+        }
+
+        .wh-questions-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.3);
+            border: 2px solid white;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+
+        .wh-questions-btn:hover {
+            background: white;
+            color: #667eea;
         }
 
         .tense-header.tobe { background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); }
@@ -187,6 +246,131 @@
             color: #92400e;
         }
 
+        /* Modal/Overlay Pages */
+        .overlay-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .overlay-page.active {
+            display: block;
+        }
+
+        .overlay-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .back-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #5568d3;
+            transform: translateX(-5px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: #f3f4f6;
+        }
+
+        .adjective-category {
+            margin-bottom: 30px;
+        }
+
+        .adjective-category h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .adjective-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .adjective-item {
+            background: #f3f4f6;
+            padding: 8px 15px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .rule-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .wh-question-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .wh-word {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .wh-meaning {
+            color: #6b7280;
+            font-style: italic;
+            margin: 5px 0;
+        }
+
+        .wh-example {
+            color: #059669;
+            margin-top: 5px;
+        }
+
         @media (max-width: 968px) {
             .tense-card {
                 flex: 1 1 100%;
@@ -195,14 +379,29 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>📚 TIEMPOS VERBALES EN INGLÉS</h1>
+    <div class="container" id="mainPage">
+        <h1>📚 ENGLISH VERB TENSES</h1>
 
         <div class="controls">
-            <h2>Selecciona hasta 3 tiempos para comparar</h2>
+            <div class="resources-section">
+                <h3>📖 Additional Resources</h3>
+                <div class="resource-buttons">
+                    <button class="resource-btn" onclick="showPage('irregularVerbs')">
+                        📋 Irregular Verbs
+                    </button>
+                    <button class="resource-btn" onclick="showPage('comparatives')">
+                        📊 Comparatives & Superlatives
+                    </button>
+                    <button class="resource-btn" onclick="showPage('adjectives')">
+                        ✨ Adjectives List
+                    </button>
+                </div>
+            </div>
+
+            <h2>Select up to 3 tenses to compare</h2>
             
             <div class="category-section">
-                <div class="category-title tobe">🔵 VERBO TO BE</div>
+                <div class="category-title tobe">🔵 TO BE</div>
                 <div class="button-group">
                     <button class="btn tobe" onclick="toggleTense('verb-to-be-present')">TO BE - PRESENT</button>
                     <button class="btn tobe" onclick="toggleTense('verb-to-be-past')">TO BE - PAST</button>
@@ -210,7 +409,7 @@
             </div>
 
             <div class="category-section">
-                <div class="category-title present">🟢 PRESENTE</div>
+                <div class="category-title present">🟢 PRESENT</div>
                 <div class="button-group">
                     <button class="btn present active" onclick="toggleTense('present-simple')">SIMPLE</button>
                     <button class="btn present" onclick="toggleTense('present-continuous')">CONTINUOUS</button>
@@ -220,25 +419,27 @@
             </div>
 
             <div class="category-section">
-                <div class="category-title past">🟣 PASADO</div>
+                <div class="category-title past">🟣 PAST</div>
                 <div class="button-group">
                     <button class="btn past" onclick="toggleTense('past-simple')">SIMPLE</button>
                     <button class="btn past" onclick="toggleTense('past-continuous')">CONTINUOUS</button>
                     <button class="btn past" onclick="toggleTense('past-perfect')">PERFECT</button>
+                    <button class="btn past" onclick="toggleTense('past-perfect-continuous')">PERFECT CONTINUOUS</button>
                 </div>
             </div>
 
             <div class="category-section">
-                <div class="category-title future">🟠 FUTURO</div>
+                <div class="category-title future">🟠 FUTURE</div>
                 <div class="button-group">
                     <button class="btn future" onclick="toggleTense('future-will')">WILL</button>
                     <button class="btn future" onclick="toggleTense('future-going-to')">GOING TO</button>
                     <button class="btn future" onclick="toggleTense('future-perfect')">PERFECT</button>
+                    <button class="btn future" onclick="toggleTense('future-perfect-continuous')">PERFECT CONTINUOUS</button>
                 </div>
             </div>
 
             <div class="category-section">
-                <div class="category-title modal">🩷 MODALES</div>
+                <div class="category-title modal">🩷 MODALS</div>
                 <div class="button-group">
                     <button class="btn modal" onclick="toggleTense('modal-can')">CAN</button>
                     <button class="btn modal" onclick="toggleTense('modal-could')">COULD</button>
@@ -254,7 +455,332 @@
         <div class="cards-container" id="cardsContainer"></div>
     </div>
 
+    <!-- Irregular Verbs Page -->
+    <div class="overlay-page" id="irregularVerbs">
+        <div class="overlay-content">
+            <button class="back-btn" onclick="showPage('main')">← Back</button>
+            <h1 style="color: #667eea; margin-bottom: 20px;">📋 Irregular Verbs</h1>
+            <p style="margin-bottom: 20px; color: #6b7280;">Most common irregular verbs for B1 level</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>VERB</th>
+                        <th>PAST</th>
+                        <th>PAST PARTICIPLE</th>
+                        <th>MEANING</th>
+                    </tr>
+                </thead>
+                <tbody id="irregularVerbsTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Comparatives & Superlatives Page -->
+    <div class="overlay-page" id="comparatives">
+        <div class="overlay-content">
+            <button class="back-btn" onclick="showPage('main')">← Back</button>
+            <h1 style="color: #667eea; margin-bottom: 20px;">📊 Comparatives & Superlatives</h1>
+            
+            <div class="rule-box">
+                <h3>✅ Comparativos (Comparatives)</h3>
+                <p><strong>Uso:</strong> Para comparar dos cosas o personas</p>
+                <p><strong>Estructura:</strong></p>
+                <ul>
+                    <li><strong>Adjetivos cortos (1 sílaba):</strong> adjective + -er + than</li>
+                    <li><strong>Adjetivos largos (2+ sílabas):</strong> more + adjective + than</li>
+                </ul>
+            </div>
+
+            <div class="rule-box">
+                <h3>✅ Superlativos (Superlatives)</h3>
+                <p><strong>Uso:</strong> Para indicar el grado máximo de algo</p>
+                <p><strong>Estructura:</strong></p>
+                <ul>
+                    <li><strong>Adjetivos cortos:</strong> the + adjective + -est</li>
+                    <li><strong>Adjetivos largos:</strong> the most + adjective</li>
+                </ul>
+            </div>
+
+            <h3 style="color: #667eea; margin-top: 30px;">Examples by Category:</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Adjective</th>
+                        <th>Comparative</th>
+                        <th>Superlative</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="4" style="background: #667eea; color: white; font-weight: bold;">SHORT ADJECTIVES (1 syllable)</td></tr>
+                    <tr><td>tall</td><td>taller</td><td>the tallest</td><td>He is taller than me</td></tr>
+                    <tr><td>old</td><td>older</td><td>the oldest</td><td>This is the oldest building</td></tr>
+                    <tr><td>fast</td><td>faster</td><td>the fastest</td><td>She runs faster than him</td></tr>
+                    <tr><td>cheap</td><td>cheaper</td><td>the cheapest</td><td>This is the cheapest option</td></tr>
+                    
+                    <tr><td colspan="4" style="background: #667eea; color: white; font-weight: bold;">LONG ADJECTIVES (2+ syllables)</td></tr>
+                    <tr><td>beautiful</td><td>more beautiful</td><td>the most beautiful</td><td>She is more beautiful than her sister</td></tr>
+                    <tr><td>expensive</td><td>more expensive</td><td>the most expensive</td><td>This is the most expensive car</td></tr>
+                    <tr><td>interesting</td><td>more interesting</td><td>the most interesting</td><td>This book is more interesting</td></tr>
+                    <tr><td>difficult</td><td>more difficult</td><td>the most difficult</td><td>Math is the most difficult subject</td></tr>
+                    
+                    <tr><td colspan="4" style="background: #667eea; color: white; font-weight: bold;">IRREGULAR FORMS</td></tr>
+                    <tr><td>good</td><td>better</td><td>the best</td><td>This is better than that</td></tr>
+                    <tr><td>bad</td><td>worse</td><td>the worst</td><td>This is the worst movie</td></tr>
+                    <tr><td>far</td><td>farther/further</td><td>the farthest/furthest</td><td>It's farther than I thought</td></tr>
+                    <tr><td>little</td><td>less</td><td>the least</td><td>She has less money</td></tr>
+                    <tr><td>much/many</td><td>more</td><td>the most</td><td>He has more time</td></tr>
+                </tbody>
+            </table>
+
+            <div class="rule-box" style="margin-top: 30px;">
+                <h3>⚠️ Special Rules:</h3>
+                <ul>
+                    <li><strong>Adjetivos terminados en -y:</strong> happy → happier → the happiest</li>
+                    <li><strong>Adjetivos terminados en -e:</strong> nice → nicer → the nicest</li>
+                    <li><strong>Consonante + vocal + consonante:</strong> big → bigger → the biggest</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Adjectives List Page -->
+    <div class="overlay-page" id="adjectives">
+        <div class="overlay-content">
+            <button class="back-btn" onclick="showPage('main')">← Back</button>
+            <h1 style="color: #667eea; margin-bottom: 20px;">✨ Adjectives List</h1>
+            <p style="margin-bottom: 30px; color: #6b7280;">Common adjectives organized by category for B1 level</p>
+            
+            <div id="adjectivesContent"></div>
+        </div>
+    </div>
+
+    <!-- WH Questions Page -->
+    <div class="overlay-page" id="whQuestionsPage">
+        <div class="overlay-content">
+            <button class="back-btn" onclick="showPage('main')">← Back</button>
+            <h1 style="color: #667eea; margin-bottom: 20px;">❓ WH Questions</h1>
+            <div id="whQuestionsContent"></div>
+        </div>
+    </div>
+
     <script>
+        const irregularVerbs = [
+            ['arise', 'arose', 'arisen', 'surgir'],
+            ['awake', 'awoke', 'awoken', 'despertar'],
+            ['be', 'was/were', 'been', 'ser/estar'],
+            ['bear', 'bore', 'born/borne', 'soportar'],
+            ['beat', 'beat', 'beaten', 'golpear'],
+            ['become', 'became', 'become', 'convertirse'],
+            ['begin', 'began', 'begun', 'comenzar'],
+            ['bend', 'bent', 'bent', 'doblar'],
+            ['bet', 'bet', 'bet', 'apostar'],
+            ['bind', 'bound', 'bound', 'atar'],
+            ['bite', 'bit', 'bitten', 'morder'],
+            ['bleed', 'bled', 'bled', 'sangrar'],
+            ['blow', 'blew', 'blown', 'soplar'],
+            ['break', 'broke', 'broken', 'romper'],
+            ['bring', 'brought', 'brought', 'traer'],
+            ['build', 'built', 'built', 'construir'],
+            ['burn', 'burnt/burned', 'burnt/burned', 'quemar'],
+            ['buy', 'bought', 'bought', 'comprar'],
+            ['catch', 'caught', 'caught', 'atrapar'],
+            ['choose', 'chose', 'chosen', 'elegir'],
+            ['come', 'came', 'come', 'venir'],
+            ['cost', 'cost', 'cost', 'costar'],
+            ['cut', 'cut', 'cut', 'cortar'],
+            ['deal', 'dealt', 'dealt', 'tratar'],
+            ['dig', 'dug', 'dug', 'cavar'],
+            ['do', 'did', 'done', 'hacer'],
+            ['draw', 'drew', 'drawn', 'dibujar'],
+            ['dream', 'dreamt/dreamed', 'dreamt/dreamed', 'soñar'],
+            ['drink', 'drank', 'drunk', 'beber'],
+            ['drive', 'drove', 'driven', 'conducir'],
+            ['eat', 'ate', 'eaten', 'comer'],
+            ['fall', 'fell', 'fallen', 'caer'],
+            ['feed', 'fed', 'fed', 'alimentar'],
+            ['feel', 'felt', 'felt', 'sentir'],
+            ['fight', 'fought', 'fought', 'pelear'],
+            ['find', 'found', 'found', 'encontrar'],
+            ['fly', 'flew', 'flown', 'volar'],
+            ['forget', 'forgot', 'forgotten', 'olvidar'],
+            ['forgive', 'forgave', 'forgiven', 'perdonar'],
+            ['freeze', 'froze', 'frozen', 'congelar'],
+            ['get', 'got', 'got/gotten', 'obtener'],
+            ['give', 'gave', 'given', 'dar'],
+            ['go', 'went', 'gone', 'ir'],
+            ['grow', 'grew', 'grown', 'crecer'],
+            ['hang', 'hung', 'hung', 'colgar'],
+            ['have', 'had', 'had', 'tener'],
+            ['hear', 'heard', 'heard', 'oír'],
+            ['hide', 'hid', 'hidden', 'esconder'],
+            ['hit', 'hit', 'hit', 'golpear'],
+            ['hold', 'held', 'held', 'sostener'],
+            ['hurt', 'hurt', 'hurt', 'herir'],
+            ['keep', 'kept', 'kept', 'mantener'],
+            ['know', 'knew', 'known', 'saber'],
+            ['lay', 'laid', 'laid', 'poner'],
+            ['lead', 'led', 'led', 'liderar'],
+            ['leave', 'left', 'left', 'dejar'],
+            ['lend', 'lent', 'lent', 'prestar'],
+            ['let', 'let', 'let', 'dejar/permitir'],
+            ['lie', 'lay', 'lain', 'yacer'],
+            ['light', 'lit', 'lit', 'encender'],
+            ['lose', 'lost', 'lost', 'perder'],
+            ['make', 'made', 'made', 'hacer'],
+            ['mean', 'meant', 'meant', 'significar'],
+            ['meet', 'met', 'met', 'conocer'],
+            ['pay', 'paid', 'paid', 'pagar'],
+            ['put', 'put', 'put', 'poner'],
+            ['read', 'read', 'read', 'leer'],
+            ['ride', 'rode', 'ridden', 'montar'],
+            ['ring', 'rang', 'rung', 'sonar'],
+            ['rise', 'rose', 'risen', 'levantarse'],
+            ['run', 'ran', 'run', 'correr'],
+            ['say', 'said', 'said', 'decir'],
+            ['see', 'saw', 'seen', 'ver'],
+            ['sell', 'sold', 'sold', 'vender'],
+            ['send', 'sent', 'sent', 'enviar'],
+            ['set', 'set', 'set', 'poner/fijar'],
+            ['shake', 'shook', 'shaken', 'sacudir'],
+            ['shine', 'shone', 'shone', 'brillar'],
+            ['shoot', 'shot', 'shot', 'disparar'],
+            ['show', 'showed', 'shown', 'mostrar'],
+            ['shut', 'shut', 'shut', 'cerrar'],
+            ['sing', 'sang', 'sung', 'cantar'],
+            ['sink', 'sank', 'sunk', 'hundir'],
+            ['sit', 'sat', 'sat', 'sentarse'],
+            ['sleep', 'slept', 'slept', 'dormir'],
+            ['speak', 'spoke', 'spoken', 'hablar'],
+            ['spend', 'spent', 'spent', 'gastar'],
+            ['stand', 'stood', 'stood', 'estar de pie'],
+            ['steal', 'stole', 'stolen', 'robar'],
+            ['swim', 'swam', 'swum', 'nadar'],
+            ['take', 'took', 'taken', 'tomar'],
+            ['teach', 'taught', 'taught', 'enseñar'],
+            ['tear', 'tore', 'torn', 'rasgar'],
+            ['tell', 'told', 'told', 'decir'],
+            ['think', 'thought', 'thought', 'pensar'],
+            ['throw', 'threw', 'thrown', 'lanzar'],
+            ['understand', 'understood', 'understood', 'entender'],
+            ['wake', 'woke', 'woken', 'despertar'],
+            ['wear', 'wore', 'worn', 'usar/llevar'],
+            ['win', 'won', 'won', 'ganar'],
+            ['write', 'wrote', 'written', 'escribir']
+        ];
+
+        const adjectivesByCategory = {
+            'Personality': ['friendly', 'kind', 'honest', 'generous', 'patient', 'loyal', 'confident', 'shy', 'outgoing', 'polite', 'rude', 'selfish', 'lazy', 'hardworking', 'creative', 'funny', 'serious', 'calm', 'nervous', 'brave'],
+            'Physical Appearance': ['tall', 'short', 'thin', 'fat', 'slim', 'muscular', 'beautiful', 'handsome', 'pretty', 'ugly', 'attractive', 'young', 'old', 'bald', 'curly', 'straight'],
+            'Emotions & Feelings': ['happy', 'sad', 'angry', 'excited', 'bored', 'tired', 'scared', 'worried', 'surprised', 'confused', 'disappointed', 'proud', 'jealous', 'embarrassed', 'relieved'],
+            'Size & Measurement': ['big', 'small', 'large', 'tiny', 'huge', 'enormous', 'little', 'wide', 'narrow', 'thick', 'thin', 'deep', 'shallow', 'long', 'short'],
+            'Opinion': ['good', 'bad', 'great', 'terrible', 'excellent', 'awful', 'wonderful', 'horrible', 'amazing', 'boring', 'interesting', 'useful', 'useless', 'important', 'necessary'],
+            'Color': ['red', 'blue', 'green', 'yellow', 'black', 'white', 'brown', 'grey', 'purple', 'orange', 'pink', 'dark', 'light', 'bright', 'pale'],
+            'Temperature & Weather': ['hot', 'cold', 'warm', 'cool', 'freezing', 'boiling', 'sunny', 'cloudy', 'rainy', 'windy', 'snowy', 'foggy', 'humid', 'dry'],
+            'Speed & Time': ['fast', 'slow', 'quick', 'rapid', 'early', 'late', 'modern', 'ancient', 'new', 'old', 'recent', 'current', 'future', 'past'],
+            'Quality & Condition': ['clean', 'dirty', 'fresh', 'stale', 'broken', 'fixed', 'perfect', 'damaged', 'soft', 'hard', 'smooth', 'rough', 'sharp', 'blunt', 'strong', 'weak']
+        };
+
+        const whQuestions = {
+            'What': {
+                meaning: 'Qué - pregunta por cosas, objetos, acciones',
+                examples: [
+                    'What is your name?',
+                    'What do you do?',
+                    'What are you doing?',
+                    'What time is it?',
+                    'What did you say?'
+                ]
+            },
+            'Who': {
+                meaning: 'Quién - pregunta por personas',
+                examples: [
+                    'Who is that person?',
+                    'Who called you?',
+                    'Who are you talking to?',
+                    'Who lives here?',
+                    'Who did you meet?'
+                ]
+            },
+            'Where': {
+                meaning: 'Dónde - pregunta por lugares',
+                examples: [
+                    'Where do you live?',
+                    'Where is the bathroom?',
+                    'Where are you going?',
+                    'Where did you go?',
+                    'Where have you been?'
+                ]
+            },
+            'When': {
+                meaning: 'Cuándo - pregunta por tiempo',
+                examples: [
+                    'When is your birthday?',
+                    'When did you arrive?',
+                    'When are you leaving?',
+                    'When does the movie start?',
+                    'When will you finish?'
+                ]
+            },
+            'Why': {
+                meaning: 'Por qué - pregunta por razones',
+                examples: [
+                    'Why are you late?',
+                    'Why did you do that?',
+                    'Why is she crying?',
+                    'Why don\'t you come?',
+                    'Why haven\'t you called?'
+                ]
+            },
+            'How': {
+                meaning: 'Cómo - pregunta por manera, estado, método',
+                examples: [
+                    'How are you?',
+                    'How do you do this?',
+                    'How did you get here?',
+                    'How long have you lived here?',
+                    'How often do you exercise?'
+                ]
+            },
+            'How much': {
+                meaning: 'Cuánto (incontable) - pregunta por cantidad',
+                examples: [
+                    'How much does it cost?',
+                    'How much money do you have?',
+                    'How much time do you need?',
+                    'How much water do you drink?'
+                ]
+            },
+            'How many': {
+                meaning: 'Cuántos (contable) - pregunta por número',
+                examples: [
+                    'How many books do you have?',
+                    'How many people are there?',
+                    'How many times have you been here?',
+                    'How many children do they have?'
+                ]
+            },
+            'Which': {
+                meaning: 'Cuál - pregunta por opciones específicas',
+                examples: [
+                    'Which color do you prefer?',
+                    'Which one is yours?',
+                    'Which bus goes downtown?',
+                    'Which movie did you watch?'
+                ]
+            },
+            'Whose': {
+                meaning: 'De quién - pregunta por posesión',
+                examples: [
+                    'Whose book is this?',
+                    'Whose car is that?',
+                    'Whose idea was it?',
+                    'Whose phone is ringing?'
+                ]
+            }
+        };
+
         const tensesData = {
             'verb-to-be-present': {
                 category: 'tobe',
@@ -313,7 +839,7 @@
             'present-continuous': {
                 category: 'present',
                 title: 'PRESENT CONTINUOUS',
-                use: 'Acciones que ocurren ahora',
+                use: 'Acciones que ocurren ahora, planes futuros definidos',
                 positive: {
                     structure: 'Subject + am/is/are + verb-ing',
                     examples: ['I am studying English', 'They are watching TV']
@@ -331,7 +857,7 @@
             'present-perfect': {
                 category: 'present',
                 title: 'PRESENT PERFECT',
-                use: 'Experiencias, acciones sin tiempo específico',
+                use: 'Experiencias, acciones sin tiempo específico, acciones que continúan',
                 positive: {
                     structure: 'Subject + have/has + past participle',
                     examples: ['I have visited London', 'She has lived here for 5 years']
@@ -349,7 +875,7 @@
             'present-perfect-continuous': {
                 category: 'present',
                 title: 'PRESENT PERFECT CONTINUOUS',
-                use: 'Acción continúa desde el pasado',
+                use: 'Acción que empezó en el pasado y continúa, énfasis en duración',
                 positive: {
                     structure: 'Subject + have/has + been + verb-ing',
                     examples: ['I have been studying for 3 hours', 'She has been working since 2020']
@@ -367,7 +893,7 @@
             'past-simple': {
                 category: 'past',
                 title: 'PAST SIMPLE',
-                use: 'Acciones terminadas en el pasado',
+                use: 'Acciones terminadas en el pasado, tiempo específico',
                 positive: {
                     structure: 'Subject + verb-ed / 2ª columna (irregulares)',
                     examples: ['I worked yesterday', 'She went to Paris']
@@ -385,7 +911,7 @@
             'past-continuous': {
                 category: 'past',
                 title: 'PAST CONTINUOUS',
-                use: 'Acción en progreso en el pasado',
+                use: 'Acción en progreso en el pasado, acciones interrumpidas',
                 positive: {
                     structure: 'Subject + was/were + verb-ing',
                     examples: ['I was sleeping at 10pm', 'They were playing football']
@@ -403,7 +929,7 @@
             'past-perfect': {
                 category: 'past',
                 title: 'PAST PERFECT',
-                use: 'Acción antes de otra en el pasado',
+                use: 'Acción que ocurrió antes de otra acción en el pasado',
                 positive: {
                     structure: 'Subject + had + past participle',
                     examples: ['I had finished before she arrived', 'They had left when I got there']
@@ -418,10 +944,28 @@
                     shortAnswer: 'Yes, I had / No, I hadn\'t'
                 }
             },
+            'past-perfect-continuous': {
+                category: 'past',
+                title: 'PAST PERFECT CONTINUOUS',
+                use: 'Acción que estuvo en progreso antes de otra acción en el pasado',
+                positive: {
+                    structure: 'Subject + had been + verb-ing',
+                    examples: ['I had been working for 2 hours when she called', 'They had been waiting for ages']
+                },
+                negative: {
+                    structure: 'Subject + hadn\'t been + verb-ing',
+                    examples: ["I hadn't been feeling well", "He hadn't been studying"]
+                },
+                question: {
+                    structure: 'Had + subject + been + verb-ing?',
+                    examples: ['Had you been waiting long?', 'Had she been working there?'],
+                    shortAnswer: 'Yes, I had / No, I hadn\'t'
+                }
+            },
             'future-will': {
                 category: 'future',
                 title: 'FUTURE SIMPLE (WILL)',
-                use: 'Predicciones, decisiones espontáneas',
+                use: 'Predicciones, decisiones espontáneas, promesas, ofrecimientos',
                 positive: {
                     structure: 'Subject + will + verb',
                     examples: ['I will help you', 'It will rain tomorrow']
@@ -439,7 +983,7 @@
             'future-going-to': {
                 category: 'future',
                 title: 'FUTURE (GOING TO)',
-                use: 'Planes futuros, intenciones',
+                use: 'Planes futuros, intenciones, predicciones con evidencia',
                 positive: {
                     structure: 'Subject + am/is/are going to + verb',
                     examples: ["I'm going to study medicine", "It's going to rain"]
@@ -457,7 +1001,7 @@
             'future-perfect': {
                 category: 'future',
                 title: 'FUTURE PERFECT',
-                use: 'Acción completada antes de tiempo futuro',
+                use: 'Acción que estará completada antes de un tiempo futuro específico',
                 positive: {
                     structure: 'Subject + will have + past participle',
                     examples: ['I will have finished by 6pm', 'She will have graduated next year']
@@ -472,10 +1016,28 @@
                     shortAnswer: 'Yes, I will / No, I won\'t'
                 }
             },
+            'future-perfect-continuous': {
+                category: 'future',
+                title: 'FUTURE PERFECT CONTINUOUS',
+                use: 'Duración de una acción hasta un punto en el futuro',
+                positive: {
+                    structure: 'Subject + will have been + verb-ing',
+                    examples: ['I will have been working here for 10 years', 'She will have been studying for 3 hours']
+                },
+                negative: {
+                    structure: 'Subject + won\'t have been + verb-ing',
+                    examples: ["I won't have been waiting long", "They won't have been living there"]
+                },
+                question: {
+                    structure: 'Will + subject + have been + verb-ing?',
+                    examples: ['Will you have been working here long?', 'Will she have been studying?'],
+                    shortAnswer: 'Yes, I will / No, I won\'t'
+                }
+            },
             'modal-can': {
                 category: 'modal',
                 title: 'MODAL: CAN',
-                use: 'Habilidad, posibilidad, permiso',
+                use: 'Habilidad, posibilidad, permiso informal',
                 positive: {
                     structure: 'Subject + can + verb',
                     examples: ['I can speak English', 'She can swim']
@@ -493,7 +1055,7 @@
             'modal-could': {
                 category: 'modal',
                 title: 'MODAL: COULD',
-                use: 'Habilidad pasada, posibilidad',
+                use: 'Habilidad pasada, posibilidad, permiso formal',
                 positive: {
                     structure: 'Subject + could + verb',
                     examples: ['I could run fast when young', 'You could be right']
@@ -511,7 +1073,7 @@
             'modal-should': {
                 category: 'modal',
                 title: 'MODAL: SHOULD',
-                use: 'Consejo, recomendación',
+                use: 'Consejo, recomendación, obligación suave',
                 positive: {
                     structure: 'Subject + should + verb',
                     examples: ['You should study more', 'She should rest']
@@ -529,7 +1091,7 @@
             'modal-must': {
                 category: 'modal',
                 title: 'MODAL: MUST',
-                use: 'Obligación fuerte, deducción',
+                use: 'Obligación fuerte, necesidad, deducción',
                 positive: {
                     structure: 'Subject + must + verb',
                     examples: ['You must wear a seatbelt', 'She must be tired']
@@ -583,7 +1145,7 @@
             'modal-would': {
                 category: 'modal',
                 title: 'MODAL: WOULD',
-                use: 'Condicional, peticiones educadas',
+                use: 'Condicional, hábitos pasados, peticiones educadas',
                 positive: {
                     structure: 'Subject + would + verb',
                     examples: ['I would like some coffee', 'She would help if she could']
@@ -601,6 +1163,7 @@
         };
 
         let selectedTenses = ['present-simple'];
+        let currentWhTense = null;
 
         function toggleTense(tenseId) {
             const index = selectedTenses.indexOf(tenseId);
@@ -619,8 +1182,82 @@
             updateUI();
         }
 
+        function showPage(pageId) {
+            document.querySelectorAll('.overlay-page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            if (pageId === 'main') {
+                document.getElementById('mainPage').style.display = 'block';
+            } else {
+                document.getElementById('mainPage').style.display = 'none';
+                document.getElementById(pageId).classList.add('active');
+                
+                if (pageId === 'irregularVerbs') {
+                    loadIrregularVerbs();
+                } else if (pageId === 'adjectives') {
+                    loadAdjectives();
+                }
+            }
+        }
+
+        function showWhQuestions(tenseId) {
+            currentWhTense = tenseId;
+            const tense = tensesData[tenseId];
+            
+            let content = `<h2 style="color: #667eea; margin-bottom: 20px;">WH Questions with ${tense.title}</h2>`;
+            content += `<p style="margin-bottom: 30px; color: #6b7280;"><strong>Use:</strong> ${tense.use}</p>`;
+            
+            Object.keys(whQuestions).forEach(wh => {
+                const whData = whQuestions[wh];
+                content += `
+                    <div class="wh-question-item">
+                        <div class="wh-word">${wh}</div>
+                        <div class="wh-meaning">${whData.meaning}</div>
+                        <div style="margin-top: 10px;">
+                            ${whData.examples.map(ex => `<div class="wh-example">• ${ex}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('whQuestionsContent').innerHTML = content;
+            showPage('whQuestionsPage');
+        }
+
+        function loadIrregularVerbs() {
+            const tbody = document.getElementById('irregularVerbsTable');
+            tbody.innerHTML = irregularVerbs.map(verb => `
+                <tr>
+                    <td><strong>${verb[0]}</strong></td>
+                    <td>${verb[1]}</td>
+                    <td>${verb[2]}</td>
+                    <td><em>${verb[3]}</em></td>
+                </tr>
+            `).join('');
+        }
+
+        function loadAdjectives() {
+            const container = document.getElementById('adjectivesContent');
+            let html = '';
+            
+            Object.keys(adjectivesByCategory).forEach(category => {
+                html += `
+                    <div class="adjective-category">
+                        <h3>${category}</h3>
+                        <div class="adjective-list">
+                            ${adjectivesByCategory[category].map(adj => 
+                                `<div class="adjective-item">${adj}</div>`
+                            ).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
         function updateUI() {
-            // Update buttons
             document.querySelectorAll('.btn').forEach(btn => {
                 btn.classList.remove('active');
             });
@@ -630,7 +1267,6 @@
                 if (btn) btn.classList.add('active');
             });
             
-            // Update cards
             const container = document.getElementById('cardsContainer');
             container.innerHTML = '';
             
@@ -642,28 +1278,29 @@
                 card.className = 'tense-card';
                 card.innerHTML = `
                     <div class="tense-header ${tense.category}">
+                        <button class="wh-questions-btn" onclick="showWhQuestions('${tenseId}')">❓ WH Questions</button>
                         <div class="tense-title">${tense.title}</div>
                         <div class="tense-use">${tense.use}</div>
                     </div>
                     
                     <div class="structure-section">
                         <div class="structure-type positive ${tense.category}">
-                            <h4>✅ POSITIVO</h4>
+                            <h4>✅ POSITIVE</h4>
                             <div class="formula">${tense.positive.structure}</div>
                             ${tense.positive.examples.map(ex => `<div class="example positive">• ${ex}</div>`).join('')}
                         </div>
                         
                         <div class="structure-type negative ${tense.category}">
-                            <h4>❌ NEGATIVO</h4>
+                            <h4>❌ NEGATIVE</h4>
                             <div class="formula">${tense.negative.structure}</div>
                             ${tense.negative.examples.map(ex => `<div class="example negative">• ${ex}</div>`).join('')}
                         </div>
                         
                         <div class="structure-type question ${tense.category}">
-                            <h4>❓ PREGUNTA</h4>
+                            <h4>❓ QUESTION</h4>
                             <div class="formula">${tense.question.structure}</div>
                             ${tense.question.examples.map(ex => `<div class="example question">• ${ex}</div>`).join('')}
-                            <div class="short-answer">Respuesta corta: ${tense.question.shortAnswer}</div>
+                            <div class="short-answer">Short answer: ${tense.question.shortAnswer}</div>
                         </div>
                     </div>
                 `;
@@ -672,7 +1309,6 @@
             });
         }
 
-        // Initialize
         updateUI();
     </script>
 </body>
