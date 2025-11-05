@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Verb Tenses</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .sidebar {
+            width: 320px;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .sidebar-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        
+        .sidebar-btn {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .sidebar-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 1200px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        
+        .close {
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .close:hover {
+            color: #f0f0f0;
+        }
+        
+        .modal-body {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .irregular-verb-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .irregular-verb-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.1em;
+            position: sticky;
+            top: 0;
+        }
+        
+        .irregular-verb-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .irregular-verb-table tr:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .comparative-section, .adjective-section {
+            margin-bottom: 25px;
+        }
+        
+        .comparative-section h3, .adjective-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-left: 4px solid #667eea;
+            padding-left: 10px;
+        }
+        
+        .rule-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .rule-box h4 {
+            color: #059669;
+            margin-bottom: 8px;
+        }
+        
+        .example-box {
+            background: #fef3c7;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .adjective-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .adjective-item {
+            background: #e0e7ff;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #3730a3;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .controls {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .controls h2 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .category-section {
+            margin-bottom: 20px;
+        }
+
+        .category-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .category-title.tobe { color: #3b82f6; }
+        .category-title.present { color: #10b981; }
+        .category-title.past { color: #8b5cf6; }
+        .category-title.future { color: #f97316; }
+        .category-title.modal { color: #ec4899; }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn.tobe { background: #dbeafe; color: #1e40af; }
+        .btn.tobe.active { background: #3b82f6; color: white; }
+
+        .btn.present { background: #d1fae5; color: #065f46; }
+        .btn.present.active { background: #10b981; color: white; }
+
+        .btn.past { background: #ede9fe; color: #5b21b6; }
+        .btn.past.active { background: #8b5cf6; color: white; }
+
+        .btn.future { background: #fed7aa; color: #9a3412; }
+        .btn.future.active { background: #f97316; color: white; }
+
+        .btn.modal { background: #fce7f3; color: #9f1239; }
+        .btn.modal.active { background: #ec4899; color: white; }
+
+        .cards-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tense-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .tense-header {
+            color: white;
+            padding: 20px;
+        }
+
+        .tense-header.tobe { background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); }
+        .tense-header.present { background: linear-gradient(135deg, #10b981 0%, #065f46 100%); }
+        .tense-header.past { background: linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%); }
+        .tense-header.future { background: linear-gradient(135deg, #f97316 0%, #9a3412 100%); }
+        .tense-header.modal { background: linear-gradient(135deg, #ec4899 0%, #9f1239 100%); }
+        
+        .tense-title {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+        
+        .tense-use {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+        
+        .structure-section {
+            padding: 20px;
+        }
+        
+        .structure-type {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .structure-type.tobe { border-left: 4px solid #3b82f6; }
+        .structure-type.present { border-left: 4px solid #10b981; }
+        .structure-type.past { border-left: 4px solid #8b5cf6; }
+        .structure-type.future { border-left: 4px solid #f97316; }
+        .structure-type.modal { border-left: 4px solid #ec4899; }
+        
+        .structure-type h4 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .structure-type.positive h4 { color: #059669; }
+        .structure-type.negative h4 { color: #dc2626; }
+        .structure-type.question h4 { color: #2563eb; }
+        
+        .formula {
+            background: #e5e7eb;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 8px 0;
+            font-weight: bold;
+        }
+        
+        .example {
+            padding: 5px 0;
+            font-style: italic;
+        }
+
+        .example.positive { color: #059669; }
+        .example.negative { color: #dc2626; }
+        .example.question { color: #2563eb; }
+        
+        .short-answer {
+            background: #fef3c7;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 4px solid #f59e0b;
+            font-weight: bold;
+            color: #92400e;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .tense-card {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>📚 ENGLISH VERB TENSES</h1>
+    
+    <div class="container">
+        <div class="main-content">
+        <div class="controls">
+            <h2>Select up to 3 tenses to compare</h2>
+            
+            <div class="category-section">
+                <div class="category-title tobe">🔵 VERB TO BE</div>
+                <div class="button-group">
+                    <button class="btn tobe" onclick="toggleTense('verb-to-be-present')">TO BE - PRESENT</button>
+                    <button class="btn tobe" onclick="toggleTense('verb-to-be-past')">TO BE - PAST</button>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-title present">🟢 PRESENT</div>
+                <div class="button-group">
+                    <button class="btn present active" onclick="toggleTense('present-simple')">SIMPLE</button>
+                    <button class="btn present" onclick="toggleTense('present-continuous')">CONTINUOUS</button>
+                    <button class="btn present" onclick="toggleTense('present-perfect')">PERFECT</button>
+                    <button class="btn present" onclick="toggleTense('present-perfect-continuous')">PERFECT CONTINUOUS</button>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-title past">🟣 PAST</div>
+                <div class="button-group">
+                    <button class="btn past" onclick="toggleTense('past-simple')">SIMPLE</button>
+                    <button class="btn past" onclick="toggleTense('past-continuous')">CONTINUOUS</button>
+                    <button class="btn past" onclick="toggleTense('past-perfect')">PERFECT</button>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-title future">🟠 FUTURE</div>
+                <div class="button-group">
+                    <button class="btn future" onclick="toggleTense('future-will')">WILL</button>
+                    <button class="btn future" onclick="toggleTense('future-going-to')">GOING TO</button>
+                    <button class="btn future" onclick="toggleTense('future-perfect')">PERFECT</button>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <div class="category-title modal">🩷 MODALS</div>
+                <div class="button-group">
+                    <button class="btn modal" onclick="toggleTense('modal-can')">CAN</button>
+                    <button class="btn modal" onclick="toggleTense('modal-could')">COULD</button>
+                    <button class="btn modal" onclick="toggleTense('modal-should')">SHOULD</button>
+                    <button class="btn modal" onclick="toggleTense('modal-must')">MUST</button>
+                    <button class="btn modal" onclick="toggleTense('modal-may')">MAY</button>
+                    <button class="btn modal" onclick="toggleTense('modal-might')">MIGHT</button>
+                    <button class="btn modal" onclick="toggleTense('modal-would')">WOULD</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cards-container" id="cardsContainer"></div>
+        </div>
+        
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <h3>📖 Additional Resources</h3>
+                <button class="sidebar-btn" onclick="openModal('irregular-verbs')">
+                    📋 Irregular Verbs
+                </button>
+                <button class="sidebar-btn" onclick="openModal('comparatives')">
+                    📊 Comparatives & Superlatives
+                </button>
+                <button class="sidebar-btn" onclick="openModal('adjectives')">
+                    ✨ Adjectives List
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Irregular Verbs -->
+    <div id="irregular-verbs-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Irregular Verbs</h2>
+                <span class="close" onclick="closeModal('irregular-verbs')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <table class="irregular-verb-table">
+                    <thead>
+                        <tr>
+                            <th>VERB</th>
+                            <th>PAST</th>
+                            <th>PAST PARTICIPLE</th>
+                            <th>MEANING</th>
+                        </tr>
+                    </thead>
+                    <tbody id="irregular-verbs-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Comparatives -->
+    <div id="comparatives-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 Comparatives & Superlatives</h2>
+                <span class="close" onclick="closeModal('comparatives')">&times;</span>
+            </div>
+            <div class="modal-body" id="comparatives-content"></div>
+        </div>
+    </div>
+    
+    <!-- Modal Adjectives -->
+    <div id="adjectives-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✨ Common Adjectives List</h2>
+                <span class="close" onclick="closeModal('adjectives')">&times;</span>
+            </div>
+            <div class="modal-body" id="adjectives-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const tensesData = {
+            'verb-to-be-present': {
+                category: 'tobe',
+                title: 'VERB TO BE - PRESENT',
+                use: 'To be or to be located in present',
+                positive: {
+                    structure: 'I am / You are / He-She-It is / We-You-They are',
+                    examples: ["I am a student (I'm a student)", "She is happy (She's happy)", "We are from Chile"]
+                },
+                negative: {
+                    structure: 'Subject + am not / isn\'t / aren\'t',
+                    examples: ["I am not tired", "He isn't at home", "They aren't ready"]
+                },
+                question: {
+                    structure: 'Am/Is/Are + subject?',
+                    examples: ['Are you okay?', 'Is she a teacher?', 'Are they from Spain?'],
+                    shortAnswer: 'Yes, I am / No, I\'m not'
+                }
+            },
+            'verb-to-be-past': {
+                category: 'tobe',
+                title: 'VERB TO BE - PAST',
+                use: 'To be or to be located in past',
+                positive: {
+                    structure: 'I-He-She-It was / You-We-They were',
+                    examples: ['I was sick yesterday', 'She was at the party', 'They were very happy']
+                },
+                negative: {
+                    structure: 'Subject + wasn\'t / weren\'t',
+                    examples: ["I wasn't at home", "He wasn't ready", "We weren't tired"]
+                },
+                question: {
+                    structure: 'Was/Were + subject?',
+                    examples: ['Was he at school?', 'Were you busy?', 'Were they late?'],
+                    shortAnswer: 'Yes, I was / No, I wasn\'t'
+                }
+            },
+            'present-simple': {
+                category: 'present',
+                title: 'PRESENT SIMPLE',
+                use: 'Habits, routines, general facts',
+                positive: {
+                    structure: 'Subject + verb (+ s/es for 3rd person)',
+                    examples: ['I work in a bank', 'She works in a hospital', 'They play tennis']
+                },
+                negative: {
+                    structure: 'Subject + don\'t/doesn\'t + verb',
+                    examples: ["I don't work on Sundays", "He doesn't like coffee"]
+                },
+                question: {
+                    structure: 'Do/Does + subject + verb?',
+                    examples: ['Do you speak English?', 'Does she live here?'],
+                    shortAnswer: 'Yes, I do / No, I don\'t'
+                }
+            },
+            'present-continuous': {
+                category: 'present',
+                title: 'PRESENT CONTINUOUS',
+                use: 'Actions happening now',
+                positive: {
+                    structure: 'Subject + am/is/are + verb-ing',
+                    examples: ['I am studying English', 'They are watching TV']
+                },
+                negative: {
+                    structure: 'Subject + am/is/are + not + verb-ing',
+                    examples: ["I'm not working now", "She isn't listening"]
+                },
+                question: {
+                    structure: 'Am/Is/Are + subject + verb-ing?',
+                    examples: ['Are you listening?', 'Is he coming?'],
+                    shortAnswer: 'Yes, I am / No, I\'m not'
+                }
+            },
+            'present-perfect': {
+                category: 'present',
+                title: 'PRESENT PERFECT',
+                use: 'Experiences, actions without specific time',
+                positive: {
+                    structure: 'Subject + have/has + past participle',
+                    examples: ['I have visited London', 'She has lived here for 5 years']
+                },
+                negative: {
+                    structure: 'Subject + haven\'t/hasn\'t + past participle',
+                    examples: ["I haven't seen that movie", "He hasn't finished yet"]
+                },
+                question: {
+                    structure: 'Have/Has + subject + past participle?',
+                    examples: ['Have you ever been to Japan?', 'Has she called you?'],
+                    shortAnswer: 'Yes, I have / No, I haven\'t'
+                }
+            },
+            'present-perfect-continuous': {
+                category: 'present',
+                title: 'PRESENT PERFECT CONTINUOUS',
+                use: 'Ongoing action from the past',
+                positive: {
+                    structure: 'Subject + have/has + been + verb-ing',
+                    examples: ['I have been studying for 3 hours', 'She has been working since 2020']
+                },
+                negative: {
+                    structure: 'Subject + haven\'t/hasn\'t + been + verb-ing',
+                    examples: ["I haven't been feeling well", "He hasn't been practicing"]
+                },
+                question: {
+                    structure: 'Have/Has + subject + been + verb-ing?',
+                    examples: ['Have you been waiting long?', 'Has she been studying?'],
+                    shortAnswer: 'Yes, I have / No, I haven\'t'
+                }
+            },
+            'past-simple': {
+                category: 'past',
+                title: 'PAST SIMPLE',
+                use: 'Completed actions in the past',
+                positive: {
+                    structure: 'Subject + verb-ed / 2nd column (irregular)',
+                    examples: ['I worked yesterday', 'She went to Paris']
+                },
+                negative: {
+                    structure: 'Subject + didn\'t + verb',
+                    examples: ["I didn't work yesterday", "They didn't go"]
+                },
+                question: {
+                    structure: 'Did + subject + verb?',
+                    examples: ['Did you see that movie?', 'Did she call you?'],
+                    shortAnswer: 'Yes, I did / No, I didn\'t'
+                }
+            },
+            'past-continuous': {
+                category: 'past',
+                title: 'PAST CONTINUOUS',
+                use: 'Action in progress in the past',
+                positive: {
+                    structure: 'Subject + was/were + verb-ing',
+                    examples: ['I was sleeping at 10pm', 'They were playing football']
+                },
+                negative: {
+                    structure: 'Subject + wasn\'t/weren\'t + verb-ing',
+                    examples: ["I wasn't watching TV", "We weren't studying"]
+                },
+                question: {
+                    structure: 'Was/Were + subject + verb-ing?',
+                    examples: ['Were you working at 5pm?', 'Was she reading?'],
+                    shortAnswer: 'Yes, I was / No, I wasn\'t'
+                }
+            },
+            'past-perfect': {
+                category: 'past',
+                title: 'PAST PERFECT',
+                use: 'Action before another in the past',
+                positive: {
+                    structure: 'Subject + had + past participle',
+                    examples: ['I had finished before she arrived', 'They had left when I got there']
+                },
+                negative: {
+                    structure: 'Subject + hadn\'t + past participle',
+                    examples: ["I hadn't seen him before", "She hadn't studied"]
+                },
+                question: {
+                    structure: 'Had + subject + past participle?',
+                    examples: ['Had you met her before?', 'Had they finished?'],
+                    shortAnswer: 'Yes, I had / No, I hadn\'t'
+                }
+            },
+            'future-will': {
+                category: 'future',
+                title: 'FUTURE SIMPLE (WILL)',
+                use: 'Predictions, spontaneous decisions',
+                positive: {
+                    structure: 'Subject + will + verb',
+                    examples: ['I will help you', 'It will rain tomorrow']
+                },
+                negative: {
+                    structure: 'Subject + won\'t + verb',
+                    examples: ["I won't be late", "She won't come"]
+                },
+                question: {
+                    structure: 'Will + subject + verb?',
+                    examples: ['Will you help me?', 'Will it rain?'],
+                    shortAnswer: 'Yes, I will / No, I won\'t'
+                }
+            },
+            'future-going-to': {
+                category: 'future',
+                title: 'FUTURE (GOING TO)',
+                use: 'Future plans, intentions',
+                positive: {
+                    structure: 'Subject + am/is/are going to + verb',
+                    examples: ["I'm going to study medicine", "It's going to rain"]
+                },
+                negative: {
+                    structure: 'Subject + am/is/are not going to + verb',
+                    examples: ["I'm not going to buy that", "They aren't going to come"]
+                },
+                question: {
+                    structure: 'Am/Is/Are + subject + going to + verb?',
+                    examples: ['Are you going to travel?', 'Is she going to apply?'],
+                    shortAnswer: 'Yes, I am / No, I\'m not'
+                }
+            },
+            'future-perfect': {
+                category: 'future',
+                title: 'FUTURE PERFECT',
+                use: 'Action completed before future time',
+                positive: {
+                    structure: 'Subject + will have + past participle',
+                    examples: ['I will have finished by 6pm', 'She will have graduated next year']
+                },
+                negative: {
+                    structure: 'Subject + won\'t have + past participle',
+                    examples: ["I won't have finished by then", "They won't have arrived"]
+                },
+                question: {
+                    structure: 'Will + subject + have + past participle?',
+                    examples: ['Will you have finished by Monday?', 'Will she have left?'],
+                    shortAnswer: 'Yes, I will / No, I won\'t'
+                }
+            },
+            'modal-can': {
+                category: 'modal',
+                title: 'MODAL: CAN',
+                use: 'Ability, possibility, permission',
+                positive: {
+                    structure: 'Subject + can + verb',
+                    examples: ['I can speak English', 'She can swim']
+                },
+                negative: {
+                    structure: 'Subject + can\'t + verb',
+                    examples: ["I can't swim", "He can't drive"]
+                },
+                question: {
+                    structure: 'Can + subject + verb?',
+                    examples: ['Can you help me?', 'Can she speak French?'],
+                    shortAnswer: 'Yes, I can / No, I can\'t'
+                }
+            },
+            'modal-could': {
+                category: 'modal',
+                title: 'MODAL: COULD',
+                use: 'Past ability, possibility',
+                positive: {
+                    structure: 'Subject + could + verb',
+                    examples: ['I could run fast when young', 'You could be right']
+                },
+                negative: {
+                    structure: 'Subject + couldn\'t + verb',
+                    examples: ["I couldn't sleep", "She couldn't find it"]
+                },
+                question: {
+                    structure: 'Could + subject + verb?',
+                    examples: ['Could you help me?', 'Could she be wrong?'],
+                    shortAnswer: 'Yes, I could / No, I couldn\'t'
+                }
+            },
+            'modal-should': {
+                category: 'modal',
+                title: 'MODAL: SHOULD',
+                use: 'Advice, recommendation',
+                positive: {
+                    structure: 'Subject + should + verb',
+                    examples: ['You should study more', 'She should rest']
+                },
+                negative: {
+                    structure: 'Subject + shouldn\'t + verb',
+                    examples: ["You shouldn't eat that", "He shouldn't drive"]
+                },
+                question: {
+                    structure: 'Should + subject + verb?',
+                    examples: ['Should I call her?', 'Should we go?'],
+                    shortAnswer: 'Yes, you should / No, you shouldn\'t'
+                }
+            },
+            'modal-must': {
+                category: 'modal',
+                title: 'MODAL: MUST',
+                use: 'Strong obligation, deduction',
+                positive: {
+                    structure: 'Subject + must + verb',
+                    examples: ['You must wear a seatbelt', 'She must be tired']
+                },
+                negative: {
+                    structure: 'Subject + mustn\'t + verb',
+                    examples: ["You mustn't smoke here", "He mustn't be late"]
+                },
+                question: {
+                    structure: 'Must + subject + verb?',
+                    examples: ['Must I go?', 'Must we leave now?'],
+                    shortAnswer: 'Yes, you must / No, you needn\'t'
+                }
+            },
+            'modal-may': {
+                category: 'modal',
+                title: 'MODAL: MAY',
+                use: 'Formal permission, possibility',
+                positive: {
+                    structure: 'Subject + may + verb',
+                    examples: ['You may leave now', 'It may rain']
+                },
+                negative: {
+                    structure: 'Subject + may not + verb',
+                    examples: ['You may not enter', 'It may not work']
+                },
+                question: {
+                    structure: 'May + subject + verb?',
+                    examples: ['May I come in?', 'May we start?'],
+                    shortAnswer: 'Yes, you may / No, you may not'
+                }
+            },
+            'modal-might': {
+                category: 'modal',
+                title: 'MODAL: MIGHT',
+                use: 'Possibility lower than may',
+                positive: {
+                    structure: 'Subject + might + verb',
+                    examples: ['I might go to the party', 'She might be late']
+                },
+                negative: {
+                    structure: 'Subject + might not + verb',
+                    examples: ["I might not go", "He might not come"]
+                },
+                question: {
+                    structure: 'Might + subject + verb?',
+                    examples: ['Might you reconsider?', 'Might she change her mind?'],
+                    shortAnswer: 'Yes, I might / No, I might not'
+                }
+            },
+            'modal-would': {
+                category: 'modal',
+                title: 'MODAL: WOULD',
+                use: 'Conditional, polite requests',
+                positive: {
+                    structure: 'Subject + would + verb',
+                    examples: ['I would like some coffee', 'She would help if she could']
+                },
+                negative: {
+                    structure: 'Subject + wouldn\'t + verb',
+                    examples: ["I wouldn't do that", "He wouldn't come"]
+                },
+                question: {
+                    structure: 'Would + subject + verb?',
+                    examples: ['Would you like some tea?', 'Would she mind?'],
+                    shortAnswer: 'Yes, I would / No, I wouldn\'t'
+                }
+            }
+        };
+
+        let selectedTenses = ['present-simple'];
+
+        function toggleTense(tenseId) {
+            const index = selectedTenses.indexOf(tenseId);
+            
+            if (index > -1) {
+                if (selectedTenses.length > 1) {
+                    selectedTenses.splice(index, 1);
+                }
+            } else {
+                if (selectedTenses.length >= 3) {
+                    selectedTenses.shift();
+                }
+                selectedTenses.push(tenseId);
+            }
+            
+            updateUI();
+        }
+
+        function updateUI() {
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            selectedTenses.forEach(tenseId => {
+                const btn = document.querySelector(\`[onclick="toggleTense('\${tenseId}')"]\`);
+                if (btn) btn.classList.add('active');
+            });
+            
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+            
+            selectedTenses.forEach(tenseId => {
+                const tense = tensesData[tenseId];
+                if (!tense) return;
+                
+                const card = document.createElement('div');
+                card.className = 'tense-card';
+                card.innerHTML = \`
+                    <div class="tense-header \${tense.category}">
+                        <div class="tense-title">\${tense.title}</div>
+                        <div class="tense-use">\${tense.use}</div>
+                    </div>
+                    
+                    <div class="structure-section">
+                        <div class="structure-type positive \${tense.category}">
+                            <h4>✅ POSITIVE</h4>
+                            <div class="formula">\${tense.positive.structure}</div>
+                            \${tense.positive.examples.map(ex => \`<div class="example positive">• \${ex}</div>\`).join('')}
+                        </div>
+                        
+                        <div class="structure-type negative \${tense.category}">
+                            <h4>❌ NEGATIVE</h4>
+                            <div class="formula">\${tense.negative.structure}</div>
+                            \${tense.negative.examples.map(ex => \`<div class="example negative">• \${ex}</div>\`).join('')}
+                        </div>
+                        
+                        <div class="structure-type question \${tense.category}">
+                            <h4>❓ QUESTION</h4>
+                            <div class="formula">\${tense.question.structure}</div>
+                            \${tense.question.examples.map(ex => \`<div class="example question">• \${ex}</div>\`).join('')}
+                            <div class="short-answer">Short answer: \${tense.question.shortAnswer}</div>
+                        </div>
+                    </div>
+                \`;
+                
+                container.appendChild(card);
+            });
+        }
+
+        updateUI();
+        
+        const irregularVerbs = [
+            {verb: 'arise', past: 'arose', participle: 'arisen', meaning: 'elevarse, surgir, originarse'},
+            {verb: 'awake', past: 'awoke', participle: 'awoken', meaning: 'despertar, mover'},
+            {verb: 'bear', past: 'bore', participle: 'born', meaning: 'soportar, sostener, tolerar'},
+            {verb: 'beat', past: 'beat', participle: 'beaten', meaning: 'golpear, batir'},
+            {verb: 'become', past: 'became', participle: 'become', meaning: 'convertirse, llegar a ser'},
+            {verb: 'begin', past: 'began', participle: 'begun', meaning: 'empezar, comenzar'},
+            {verb: 'bend', past: 'bent', participle: 'bent', meaning: 'doblar, curvar'},
+            {verb: 'bet', past: 'bet', participle: 'bet', meaning: 'apostar'},
+            {verb: 'bite', past: 'bit', participle: 'bitten', meaning: 'morder'},
+            {verb: 'bleed', past: 'bled', participle: 'bled', meaning: 'sangrar'},
+            {verb: 'blow', past: 'blew', participle: 'blown', meaning: 'soplar'},
+            {verb: 'break', past: 'broke', participle: 'broken', meaning: 'romper'},
+            {verb: 'bring', past: 'brought', participle: 'brought', meaning: 'traer'},
+            {verb: 'build', past: 'built', participle: 'built', meaning: 'construir'},
+            {verb: 'burn', past: 'burnt/burned', participle: 'burnt/burned', meaning: 'quemar'},
+            {verb: 'buy', past: 'bought', participle: 'bought', meaning: 'comprar'},
+            {verb: 'catch', past: 'caught', participle: 'caught', meaning: 'coger, atrapar'},
+            {verb: 'choose', past: 'chose', participle: 'chosen', meaning: 'elegir'},
+            {verb: 'come', past: 'came', participle: 'come', meaning: 'venir'},
+            {verb: 'cost', past: 'cost', participle: 'cost', meaning: 'costar'},
+            {verb: 'cut', past: 'cut', participle: 'cut', meaning: 'cortar'},
+            {verb: 'dig', past: 'dug', participle: 'dug', meaning: 'cavar'},
+            {verb: 'do', past: 'did', participle: 'done', meaning: 'hacer'},
+            {verb: 'draw', past: 'drew', participle: 'drawn', meaning: 'dibujar'},
+            {verb: 'dream', past: 'dreamt/dreamed', participle: 'dreamt/dreamed', meaning: 'soñar'},
+            {verb: 'drink', past: 'drank', participle: 'drunk', meaning: 'beber'},
+            {verb: 'drive', past: 'drove', participle: 'driven', meaning: 'conducir'},
+            {verb: 'eat', past: 'ate', participle: 'eaten', meaning: 'comer'},
+            {verb: 'fall', past: 'fell', participle: 'fallen', meaning: 'caer'},
+            {verb: 'feed', past: 'fed', participle: 'fed', meaning: 'alimentar'},
+            {verb: 'feel', past: 'felt', participle: 'felt', meaning: 'sentir'},
+            {verb: 'fight', past: 'fought', participle: 'fought', meaning: 'luchar'},
+            {verb: 'find', past: 'found', participle: 'found', meaning: 'encontrar'},
+            {verb: 'fly', past: 'flew', participle: 'flown', meaning: 'volar'},
+            {verb: 'forget', past: 'forgot', participle: 'forgotten', meaning: 'olvidar'},
+            {verb: 'forgive', past: 'forgave', participle: 'forgiven', meaning: 'perdonar'},
+            {verb: 'freeze', past: 'froze', participle: 'frozen', meaning: 'congelar'},
+            {verb: 'get', past: 'got', participle: 'got/gotten', meaning: 'obtener, conseguir'},
+            {verb: 'give', past: 'gave', participle: 'given', meaning: 'dar'},
+            {verb: 'go', past: 'went', participle: 'gone', meaning: 'ir'},
+            {verb: 'grow', past: 'grew', participle: 'grown', meaning: 'crecer'},
+            {verb: 'hang', past: 'hung', participle: 'hung', meaning: 'colgar'},
+            {verb: 'have', past: 'had', participle: 'had', meaning: 'tener, haber'},
+            {verb: 'hear', past: 'heard', participle: 'heard', meaning: 'oír'},
+            {verb: 'hide', past: 'hid', participle: 'hidden', meaning: 'esconder'},
+            {verb: 'hit', past: 'hit', participle: 'hit', meaning: 'golpear'},
+            {verb: 'hold', past: 'held', participle: 'held', meaning: 'sostener'},
+            {verb: 'hurt', past: 'hurt', participle: 'hurt', meaning: 'herir, doler'},
+            {verb: 'keep', past: 'kept', participle: 'kept', meaning: 'mantener, guardar'},
+            {verb: 'know', past: 'knew', participle: 'known', meaning: 'saber, conocer'},
+            {verb: 'lay', past: 'laid', participle: 'laid', meaning: 'poner, colocar'},
+            {verb: 'lead', past: 'led', participle: 'led', meaning: 'dirigir, guiar'},
+            {verb: 'learn', past: 'learnt/learned', participle: 'learnt/learned', meaning: 'aprender'},
+            {verb: 'leave', past: 'left', participle: 'left', meaning: 'dejar, salir'},
+            {verb: 'lend', past: 'lent', participle: 'lent', meaning: 'prestar'},
+            {verb: 'let', past: 'let', participle: 'let', meaning: 'dejar, permitir'},
+            {verb: 'lie', past: 'lay', participle: 'lain', meaning: 'yacer, estar acostado'},
+            {verb: 'lose', past: 'lost', participle: 'lost', meaning: 'perder'},
+            {verb: 'make', past: 'made', participle: 'made', meaning: 'hacer, fabricar'},
+            {verb: 'mean', past: 'meant', participle: 'meant', meaning: 'significar'},
+            {verb: 'meet', past: 'met', participle: 'met', meaning: 'encontrar, conocer'},
+            {verb: 'pay', past: 'paid', participle: 'paid', meaning: 'pagar'},
+            {verb: 'put', past: 'put', participle: 'put', meaning: 'poner'},
+            {verb: 'read', past: 'read', participle: 'read', meaning: 'leer'},
+            {verb: 'ride', past: 'rode', participle: 'ridden', meaning: 'montar'},
+            {verb: 'ring', past: 'rang', participle: 'rung', meaning: 'sonar, llamar'},
+            {verb: 'rise', past: 'rose', participle: 'risen', meaning: 'levantarse'},
+            {verb: 'run', past: 'ran', participle: 'run', meaning: 'correr'},
+            {verb: 'say', past: 'said', participle: 'said', meaning: 'decir'},
+            {verb: 'see', past: 'saw', participle: 'seen', meaning: 'ver'},
+            {verb: 'sell', past: 'sold', participle: 'sold', meaning: 'vender'},
+            {verb: 'send', past: 'sent', participle: 'sent', meaning: 'enviar'},
+            {verb: 'set', past: 'set', participle: 'set', meaning: 'establecer, poner'},
+            {verb: 'shake', past: 'shook', participle: 'shaken', meaning: 'sacudir'},
+            {verb: 'shine', past: 'shone', participle: 'shone', meaning: 'brillar'},
+            {verb: 'shoot', past: 'shot', participle: 'shot', meaning: 'disparar'},
+            {verb: 'show', past: 'showed', participle: 'shown', meaning: 'mostrar'},
+            {verb: 'shut', past: 'shut', participle: 'shut', meaning: 'cerrar'},
+            {verb: 'sing', past: 'sang', participle: 'sung', meaning: 'cantar'},
+            {verb: 'sink', past: 'sank', participle: 'sunk', meaning: 'hundir'},
+            {verb: 'sit', past: 'sat', participle: 'sat', meaning: 'sentarse'},
+            {verb: 'sleep', past: 'slept', participle: 'slept', meaning: 'dormir'},
+            {verb: 'speak', past: 'spoke', participle: 'spoken', meaning: 'hablar'},
+            {verb: 'spend', past: 'spent', participle: 'spent', meaning: 'gastar, pasar tiempo'},
+            {verb: 'stand', past: 'stood', participle: 'stood', meaning: 'estar de pie'},
+            {verb: 'steal', past: 'stole', participle: 'stolen', meaning: 'robar'},
+            {verb: 'swim', past: 'swam', participle: 'swum', meaning: 'nadar'},
+            {verb: 'take', past: 'took', participle: 'taken', meaning: 'tomar, llevar'},
+            {verb: 'teach', past: 'taught', participle: 'taught', meaning: 'enseñar'},
+            {verb: 'tear', past: 'tore', participle: 'torn', meaning: 'rasgar'},
+            {verb: 'tell', past: 'told', participle: 'told', meaning: 'decir, contar'},
+            {verb: 'think', past: 'thought', participle: 'thought', meaning: 'pensar'},
+            {verb: 'throw', past: 'threw', participle: 'thrown', meaning: 'lanzar'},
+            {verb: 'understand', past: 'understood', participle: 'understood', meaning: 'entender'},
+            {verb: 'wake', past: 'woke', participle: 'woken', meaning: 'despertar'},
+            {verb: 'wear', past: 'wore', participle: 'worn', meaning: 'usar, llevar puesto'},
+            {verb: 'win', past: 'won', participle: 'won', meaning: 'ganar'},
+            {verb: 'write', past: 'wrote', participle: 'written', meaning: 'escribir'}
+        ];
+        
+        const tbody = document.getElementById('irregular-verbs-tbody');
+        irregularVerbs.forEach(verb => {
+            const row = tbody.insertRow();
+            row.innerHTML = \`
+                <td><strong>\${verb.verb.toUpperCase()}</strong></td>
+                <td>\${verb.past}</td>
+                <td>\${verb.participle}</td>
+                <td>\${verb.meaning}</td>
+            \`;
+        });
+        
+        const comparativesContent = document.getElementById('comparatives-content');
+        comparativesContent.innerHTML = \`
+            <div class="comparative-section">
+                <h3>📈 COMPARATIVE (Comparing two things)</h3>
+                
+                <div class="rule-box">
+                    <h4>1. Short adjectives (1 syllable)</h4>
+                    <p><strong>Rule:</strong> Adjective + -er + than</p>
+                    <div class="example-box">
+                        • tall → taller than<br>
+                        • fast → faster than<br>
+                        • old → older than
+                    </div>
+                </div>
+                
+                <div class="rule-box">
+                    <h4>2. Adjectives ending in -e</h4>
+                    <p><strong>Rule:</strong> Just add -r + than</p>
+                    <div class="example-box">
+                        • large → larger than<br>
+                        • nice → nicer than
+                    </div>
+                </div>
+                
+                <div class="rule-box">
+                    <h4>3. Adjectives ending in consonant + vowel + consonant</h4>
+                    <p><strong>Rule:</strong> Double last consonant + -er + than</p>
+                    <div class="example-box">
+                        • big → bigger than<br>
+                        • hot → hotter than<br>
+                        • thin → thinner than
+                    </div>
+                </div>
+                
+                <div class="rule-box">
+                    <h4>4. Adjectives ending in -y</h4>
+                    <p><strong>Rule:</strong> Change -y to -ier + than</p>
+                    <div class="example-box">
+                        • happy → happier than<br>
+                        • easy → easier than<br>
+                        • busy → busier than
+                    </div>
+                </div>
+                
+                <div class="rule-box">
+                    <h4>5. Long adjectives (2+ syllables)</h4>
+                    <p><strong>Rule:</strong> more + adjective + than</p>
+                    <div class="example-box">
+                        • beautiful → more beautiful than<br>
+                        • expensive → more expensive than<br>
+                        • intelligent → more intelligent than
+                    </div>
+                </div>
+                
+                <div class="rule-box">
+                    <h4>6. Irregular comparatives</h4>
+                    <div class="example-box">
+                        • good → better than<br>
+                        • bad → worse than<br>
+                        • far → farther/further than<br>
+                        • little → less than<br>
+                        • much/many → more than
+                    </div>
+                </div>
+            </div>
+            
+            <div class="comparative-section">
+                <h3>🏆 SUPERLATIVE (The most... of all)</h3>
+                
+                <div class="rule-box">
+                    <h4>1. Short adjectives (1 syllable)</h4>
+                    <p><strong>Rule:</strong> the + adjective + -est</p>
+                    <div class="example-box">
+                        • tall → the tallest<br>
+                        • fast → the fastest<br>
+                        • old → the oldest
+                    </div>
+                </div>
+                
+                <div class="rule-box">
+                    <h4>2. Adjectives ending in -e</h4>
+                    <p><strong>Rule:</strong> the + adjective + -st</p>
+                    <div class="example-box">
+                        • large → the largest<br>
+                        • nice → the nicest
+                    </div>
+                </div>
+                
+                <div class="rule-box">
+                    <h4>3. Adjectives ending in consonant + vowel + consonant</h4>
+                    <p><strong>Rule:</strong> the + double consonant + -est</p>
+                    <div class="example-box">
+                        • big → the biggest<br>
+                        • hot → the hottest<br>
+                        • thin → the thinnest
+                    </div>
+                </div>
+                
+                <div class="rule-box">
+                    <h4>4. Adjectives ending in -y</h4>
+                    <p><strong>Rule:</strong> the + change -y to -iest</p>
+                    <div class="example-box">
+                        • happy → the happiest<br>
+                        • easy → the easiest<br>
+                        • busy → the busiest
+                    </div>
+                </div>
+                
+                <div class="rule-box">
+                    <h4>5. Long adjectives (2+ syllables)</h4>
+                    <p><strong>Rule:</strong> the most + adjective</p>
+                    <div class="example-box">
+                        • beautiful → the most beautiful<br>
+                        • expensive → the most expensive<br>
+                        • intelligent → the most intelligent
+                    </div>
+                </div>
+                
+                <div class="rule-box">
+                    <h4>6. Irregular superlatives</h4>
+                    <div class="example-box">
+                        • good → the best<br>
+                        • bad → the worst<br>
+                        • far → the farthest/furthest<br>
+                        • little → the least<br>
+                        • much/many → the most
+                    </div>
+                </div>
+            </div>
+        \`;
+        
+        const adjectivesContent = document.getElementById('adjectives-content');
+        adjectivesContent.innerHTML = \`
+            <div class="adjective-section">
+                <h3>😊 Emotions and Feelings</h3>
+                <div class="adjective-grid">
+                    <div class="adjective-item">happy - feliz</div>
+                    <div class="adjective-item">sad - triste</div>
+                    <div class="adjective-item">angry - enojado</div>
+                    <div class="adjective-item">excited - emocionado</div>
+                    <div class="adjective-item">nervous - nervioso</div>
+                    <div class="adjective-item">tired - cansado</div>
+                    <div class="adjective-item">bored - aburrido</div>
+                    <div class="adjective-item">surprised - sorprendido</div>
+                    <div class="adjective-item">worried - preocupado</div>
+                    <div class="adjective-item">scared - asustado</div>
+                </div>
+            </div>
+            
+            <div class="adjective-section">
+                <h3>📏 Size and Measurements</h3>
+                <div class="adjective-grid">
+                    <div class="adjective-item">big - grande</div>
+                    <div class="adjective-item">small - pequeño</div>
+                    <div class="adjective-item">large - amplio</div>
+                    <div class="adjective-item">tiny - diminuto</div>
+                    <div class="adjective-item">huge - enorme</div>
+                    <div class="adjective-item">tall - alto</div>
+                    <div class="adjective-item">short - bajo/corto</div>
+                    <div class="adjective-item">long - largo</div>
+                    <div class="adjective-item">wide - ancho</div>
+                    <div class="adjective-item">narrow - estrecho</div>
+                </div>
+            </div>
+            
+            <div class="adjective-section">
+                <h3>🎨 Qualities</h3>
+                <div class="adjective-grid">
+                    <div class="adjective-item">good - bueno</div>
+                    <div class="adjective-item">bad - malo</div>
+                    <div class="adjective-item">beautiful - hermoso</div>
+                    <div class="adjective-item">ugly - feo</div>
+                    <div class="adjective-item">nice - agradable</div>
+                    <div class="adjective-item">new - nuevo</div>
+                    <div class="adjective-item">old - viejo</div>
+                    <div class="adjective-item">young - joven</div>
+                    <div class="adjective-item">clean - limpio</div>
+                    <div class="adjective-item">dirty - sucio</div>
+                    <div class="adjective-item">easy - fácil</div>
+                    <div class="adjective-item">difficult - difícil</div>
+                    <div class="adjective-item">interesting - interesante</div>
+                    <div class="adjective-item">boring - aburrido</div>
+                    <div class="adjective-item">important - importante</div>
+                </div>
+            </div>
+            
+            <div class="adjective-section">
+                <h3>🌡️ Temperature and Weather</h3>
+                <div class="adjective-grid">
+                    <div class="adjective-item">hot - caliente</div>
+                    <div class="adjective-item">cold - frío</div>
+                    <div class="adjective-item">warm - tibio</div>
+                    <div class="adjective-item">cool - fresco</div>
+                    <div class="adjective-item">sunny - soleado</div>
+                    <div class="adjective-item">rainy - lluvioso</div>
+                    <div class="adjective-item">cloudy - nublado</div>
+                    <div class="adjective-item">windy - ventoso</div>
+                </div>
+            </div>
+            
+            <div class="adjective-section">
+                <h3>⚡ Speed and Intensity</h3>
+                <div class="adjective-grid">
+                    <div class="adjective-item">fast - rápido</div>
+                    <div class="adjective-item">slow - lento</div>
+                    <div class="adjective-item">quick - veloz</div>
+                    <div class="adjective-item">strong - fuerte</div>
+                    <div class="adjective-item">weak - débil</div>
+                    <div class="adjective-item">loud - ruidoso</div>
+                    <div class="adjective-item">quiet - silencioso</div>
+                    <div class="adjective-item">bright - brillante</div>
+                    <div class="adjective-item">dark - oscuro</div>
+                </div>
+            </div>
+            
+            <div class="adjective-section">
+                <h3>💰 Price and Value</h3>
+                <div class="adjective-grid">
+                    <div class="adjective-item">expensive - caro</div>
+                    <div class="adjective-item">cheap - barato</div>
+                    <div class="adjective-item">free - gratis</div>
+                    <div class="adjective-item">valuable - valioso</div>
+                    <div class="adjective-item">worthless - sin valor</div>
+                </div>
+            </div>
+            
+            <div class="adjective-section">
+                <h3>🧠 Personality</h3>
+                <div class="adjective-grid">
+                    <div class="adjective-item">smart - inteligente</div>
+                    <div class="adjective-item">kind - amable</div>
+                    <div class="adjective-item">friendly - amigable</div>
+                    <div class="adjective-item">shy - tímido</div>
+                    <div class="adjective-item">brave - valiente</div>
+                    <div class="adjective-item">honest - honesto</div>
+                    <div class="adjective-item">funny - gracioso</div>
+                    <div class="adjective-item">serious - serio</div>
+                    <div class="adjective-item">lazy - perezoso</div>
+                    <div class="adjective-item">hardworking - trabajador</div>
+                </div>
+            </div>
+        \`;
+        
+        function openModal(type) {
+            document.getElementById(type + '-modal').style.display = 'block';
+        }
+        
+        function closeModal(type) {
+            document.getElementById(type + '-modal').style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+        
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+    </script>
+</body>
+</html>
